@@ -43,6 +43,7 @@
                     <li class="toc-section">Skill推荐</li>
                     <li><a href="#pro-skills" class="toc-link">10. 专业Skill</a></li>
                     <li><a href="#fun-skills" class="toc-link">11. 娱乐Skill</a></li>
+                    <li><a href="#industry-skills" class="toc-link">12. 行业Skill示例</a></li>
                     <li class="toc-section">附录</li>
                     <li><a href="#appendix" class="toc-link">附录：安装教程</a></li>
                 </ul>
@@ -908,6 +909,178 @@
                         </div>
                         <a href="https://github.com/cft0808/edict" class="skill-link" target="_blank">GitHub →</a>
                     </div>
+                </div>
+            </section>
+
+            <!-- 12. 行业Skill示例（风控策略分析师） -->
+            <section id="industry-skills" class="section">
+                <h2 class="section-title">12. 行业Skill示例</h2>
+
+                <p class="section-intro">本节以<strong>风控策略分析师</strong>为例，展示如何设计符合业务需求的可复用Skill。这些示例展示了AI如何与具体行业场景深度结合，提升工作效率。</p>
+
+                <h3 class="subsection-title">12.1 设计原则</h3>
+
+                <p>设计行业专用Skill时，应遵循以下原则：</p>
+
+                <ul class="bullet-list">
+                    <li><strong>业务深度结合：</strong>理解业务场景、术语、流程，输出符合行业规范的内容</li>
+                    <li><strong>标准化输出：</strong>统一的文档格式、命名规范、结构模板，确保可复用性</li>
+                    <li><strong>模块化设计：</strong>将复杂任务拆解为可组合的原子能力</li>
+                    <li><strong>持续迭代：</strong>根据业务反馈不断优化Prompt和流程</li>
+                </ul>
+
+                <h3 class="subsection-title">12.2 风控策略分析师专用Skill</h3>
+
+                <div class="skill-grid industry">
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">策略PRD文档生成器</h4>
+                            <span class="skill-tag industry">文档生成</span>
+                        </div>
+                        <p class="skill-desc">根据业务需求自动生成风控策略PRD文档。输入业务需求描述、目标客群、风险类型，输出包含规则逻辑、阈值建议、监控指标的完整策略设计文档。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>新业务上线前快速产出策略文档</p>
+                            <p><strong>输入示例：</strong>"需要设计一个反欺诈策略，针对新注册用户，识别团伙注册行为"</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">业务规则冲突检测</h4>
+                            <span class="skill-tag industry">规则分析</span>
+                        </div>
+                        <p class="skill-desc">分析现有业务规则库，识别规则间的冲突、冗余和漏洞。自动检测逻辑矛盾（如A规则通过、B规则拒绝同一客群），并提供优化建议。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>定期策略审计、新规则上线前的冲突检查</p>
+                            <p><strong>输入示例：</strong>导入现有规则列表（CSV/Excel格式）</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">风险案例库构建器</h4>
+                            <span class="skill-tag industry">知识管理</span>
+                        </div>
+                        <p class="skill-desc">从历史风险事件中提取特征，构建结构化案例库。自动归类风险类型、提取关键特征、生成处置方案和预防建议，形成可检索的知识资产。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>风险事件复盘、新人培训资料整理</p>
+                            <p><strong>输入示例：</strong>历史风险事件描述文本或工单记录</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">策略效果评估报告</h4>
+                            <span class="skill-tag industry">数据分析</span>
+                        </div>
+                        <p class="skill-desc">根据A/B测试数据自动生成策略效果评估报告。包含通过率变化、坏账率影响、业务收益计算、统计显著性检验，以及是否全量上线的建议。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>策略实验结束后的效果汇报</p>
+                            <p><strong>输入示例：</strong>实验组/对照组的样本量、通过率、逾期率等数据</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">业务需求结构化助手</h4>
+                            <span class="skill-tag industry">需求分析</span>
+                        </div>
+                        <p class="skill-desc">将业务方模糊的需求描述（可能是口头沟通或非结构化文本）转化为清晰的技术需求文档。自动识别功能点、评估实现难度、建议优先级。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>需求评审前的预处理、跨部门沟通对齐</p>
+                            <p><strong>输入示例：</strong>"业务方说想加一个风控，就是那些明显不是正常用户的要拦住"</p>
+                        </div>
+                    </div>
+
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">逾期率预估模型</h4>
+                            <span class="skill-tag industry">风险预测</span>
+                        </div>
+                        <p class="skill-desc">基于历史数据和业务参数，预估不同策略下的逾期率表现。支持Vintage曲线生成、滚动率预测、不同政策压力测试，帮助策略上线前预判风险。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>新策略上线前的风险评估、年度预算测算</p>
+                            <p><strong>输入示例：</strong>历史逾期数据、客群特征、策略阈值、经济环境参数</p>
+                        </div>
+                        <div class="skill-highlight">
+                            <strong>核心价值：</strong>避免试错成本，提前识别高风险策略配置
+                        </div>
+                    </div>
+
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">LTV（生命周期价值）预估器</h4>
+                            <span class="skill-tag industry">价值评估</span>
+                        </div>
+                        <p class="skill-desc">预估不同客群的生命周期价值，辅助授信和营销决策。结合留存率、获客成本、产品类型等参数，输出LTV预估值、回本周期、ROI预测。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>精准营销投放、差异化授信定价、资源优化配置</p>
+                            <p><strong>输入示例：</strong>客群特征、产品类型、历史LTV数据、留存率、获客成本</p>
+                        </div>
+                        <div class="skill-highlight">
+                            <strong>核心价值：</strong>识别高价值客群，优化资源配置效率
+                        </div>
+                    </div>
+
+                    <div class="skill-card industry">
+                        <div class="skill-header">
+                            <h4 class="skill-name">额度与定价策略模拟器</h4>
+                            <span class="skill-tag industry">策略优化</span>
+                        </div>
+                        <p class="skill-desc">模拟不同额度和定价策略下的收益与风险表现。支持收益-风险矩阵生成、最优策略区间识别、敏感性分析，实现策略调优前的沙盘推演。</p>
+                        <div class="skill-usage">
+                            <p><strong>使用场景：</strong>利率调整决策、额度策略优化、新产品定价</p>
+                            <p><strong>输入示例：</strong>额度区间、利率区间、客群风险分布、资金成本</p>
+                        </div>
+                        <div class="skill-highlight">
+                            <strong>核心价值：</strong>找到收益与风险的最优平衡点
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">12.3 Skill操作手册模板</h3>
+
+                <p>每个Skill都应该有对应的操作手册，确保团队成员能够正确使用和维护。以下是标准化手册结构：</p>
+
+                <div class="example-box">
+                    <p><strong>1. Skill 基本信息</strong></p>
+                    <ul class="bullet-list">
+                        <li>名称与版本号</li>
+                        <li>创建日期与维护者</li>
+                        <li>适用范围与限制条件</li>
+                    </ul>
+
+                    <p><strong>2. 输入规范</strong></p>
+                    <ul class="bullet-list">
+                        <li>必填参数与选填参数</li>
+                        <li>数据格式要求（CSV/JSON/文本）</li>
+                        <li>参数示例与边界值说明</li>
+                    </ul>
+
+                    <p><strong>3. 输出说明</strong></p>
+                    <ul class="bullet-list">
+                        <li>输出内容结构</li>
+                        <li>字段定义与取值范围</li>
+                        <li>异常情况处理</li>
+                    </ul>
+
+                    <p><strong>4. 使用案例</strong></p>
+                    <ul class="bullet-list">
+                        <li>完整的使用流程示例</li>
+                        <li>常见错误与解决方法</li>
+                        <li>最佳实践建议</li>
+                    </ul>
+
+                    <p><strong>5. 更新日志</strong></p>
+                    <ul class="bullet-list">
+                        <li>版本变更记录</li>
+                        <li>已知问题清单</li>
+                        <li>待优化项</li>
+                    </ul>
+                </div>
+
+                <div class="highlight-box tip">
+                    <p><strong>实践建议：</strong>从实际工作中提炼高频、重复的任务，优先将其Skill化。初期可以从简单的文档生成类Skill入手，逐步积累Prompt工程经验后，再构建复杂的分析类Skill。</p>
                 </div>
             </section>
 

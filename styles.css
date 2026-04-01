@@ -477,6 +477,10 @@ a:hover {
     margin: var(--space-xl) 0;
 }
 
+.skill-grid.industry {
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+}
+
 .skill-card {
     padding: var(--space-xl);
     border-radius: var(--radius-md);
@@ -496,6 +500,47 @@ a:hover {
 
 .skill-card.fun {
     border-top: 3px solid var(--accent-secondary);
+}
+
+.skill-card.industry {
+    border-top: 3px solid var(--warning);
+    background: linear-gradient(135deg, var(--bg-primary) 0%, #fffbeb 100%);
+}
+
+.skill-card.industry:hover {
+    border-color: var(--warning);
+    box-shadow: 0 4px 16px rgba(217, 119, 6, 0.15);
+}
+
+.skill-tag.industry {
+    background-color: #fef3c7;
+    color: var(--warning);
+}
+
+.skill-usage {
+    margin-top: var(--space-md);
+    padding: var(--space-md);
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+}
+
+.skill-usage p {
+    margin-bottom: var(--space-xs);
+}
+
+.skill-usage p:last-child {
+    margin-bottom: 0;
+}
+
+.skill-highlight {
+    margin-top: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    color: var(--accent-primary);
+    border-left: 3px solid var(--accent-primary);
 }
 
 .skill-header {
