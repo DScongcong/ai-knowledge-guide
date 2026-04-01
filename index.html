@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI知识科普 - 人工智能基础概念与应用指南</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 页面头部 -->
+    <header class="site-header">
+        <div class="header-content">
+            <h1 class="site-title">AI知识科普</h1>
+            <p class="site-subtitle">人工智能基础概念与应用指南</p>
+            <div class="header-meta">
+                <span>版本 1.0</span>
+                <span>|</span>
+                <span>2026年4月</span>
+                <span>|</span>
+                <span>制作者：聪聪</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- 侧边导航 -->
+        <aside class="sidebar">
+            <nav class="toc">
+                <h2 class="toc-title">目录</h2>
+                <ul class="toc-list">
+                    <li><a href="#llm" class="toc-link">1. 大模型（LLM）</a></li>
+                    <li><a href="#prompt" class="toc-link">2. Prompt</a></li>
+                    <li><a href="#token" class="toc-link">3. Token</a></li>
+                    <li><a href="#agent" class="toc-link">4. Agent</a></li>
+                    <li><a href="#mcp" class="toc-link">5. MCP</a></li>
+                    <li><a href="#skill" class="toc-link">6. Skill</a></li>
+                    <li><a href="#claude-code" class="toc-link">7. Claude Code</a></li>
+                    <li><a href="#openclaw" class="toc-link">8. OpenClaw</a></li>
+                    <li><a href="#claude-commands" class="toc-link">9. Claude基本命令</a></li>
+                    <li class="toc-section">Skill推荐</li>
+                    <li><a href="#pro-skills" class="toc-link">10. 专业Skill</a></li>
+                    <li><a href="#fun-skills" class="toc-link">11. 娱乐Skill</a></li>
+                    <li class="toc-section">附录</li>
+                    <li><a href="#appendix" class="toc-link">附录：安装教程</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- 主要内容 -->
+        <main class="content">
+            <!-- 引言 -->
+            <section class="intro">
+                <p class="lead">本文档旨在帮助读者从零开始理解人工智能的核心概念。我们将从底层的大模型原理出发，逐步介绍Prompt工程、Token机制、Agent架构、MCP协议以及Skill体系，最终帮助读者建立起完整的AI应用知识框架。</p>
+            </section>
+
+            <!-- 1. 大模型（LLM） -->
+            <section id="llm" class="section">
+                <h2 class="section-title">1. 大模型（LLM）</h2>
+
+                <h3 class="subsection-title">1.1 什么是大模型</h3>
+                <p>大模型，全称 Large Language Model（大型语言模型），是目前所有 AI 应用的"大脑"。它通过阅读互联网上几乎所有的公开文本——网页、书籍、论文、代码、论坛帖子——学会了理解和生成人类语言。</p>
+
+                <p>你平时听到的产品名，本质上都是大模型：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>产品名</th>
+                            <th>背后的大模型</th>
+                            <th>开发公司</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ChatGPT</td>
+                            <td>GPT-4 / GPT-5</td>
+                            <td>OpenAI</td>
+                        </tr>
+                        <tr>
+                            <td>Claude</td>
+                            <td>Claude Sonnet / Opus</td>
+                            <td>Anthropic</td>
+                        </tr>
+                        <tr>
+                            <td>Gemini</td>
+                            <td>Gemini Pro / Ultra</td>
+                            <td>Google</td>
+                        </tr>
+                        <tr>
+                            <td>通义千问</td>
+                            <td>Qwen</td>
+                            <td>阿里巴巴</td>
+                        </tr>
+                        <tr>
+                            <td>DeepSeek</td>
+                            <td>DeepSeek-V3</td>
+                            <td>深度求索</td>
+                        </tr>
+                        <tr>
+                            <td>文心一言</td>
+                            <td>文心大模型</td>
+                            <td>百度</td>
+                        </tr>
+                        <tr>
+                            <td>豆包</td>
+                            <td>云雀大模型</td>
+                            <td>字节跳动</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">1.2 能力边界</h3>
+                <p><strong>大模型擅长：</strong>理解语言、生成文字、推理问题、写代码、翻译、总结归纳。你问它问题，它能回答；你让它写代码，它能写；你让它翻译，它能翻。</p>
+
+                <div class="highlight-box warning">
+                    <p><strong>致命短板：</strong>它只能动嘴，不能动手。它不能帮你发邮件，不能帮你操作浏览器，不能帮你跑代码、不能订外卖、不能发朋友圈。它就像一个被锁在房间里的天才顾问——你只能通过门缝跟它对话，它没法走出来帮你干活。</p>
+                </div>
+
+                <p>而且它还有"失忆"的问题——每次对话结束后，它就忘了之前聊过什么（除非你再次把上下文喂给它）。</p>
+            </section>
+
+            <!-- 2. Prompt -->
+            <section id="prompt" class="section">
+                <h2 class="section-title">2. Prompt</h2>
+
+                <h3 class="subsection-title">2.1 定义</h3>
+                <p>Prompt，通俗说就是<strong>你给大模型的指令</strong>，也有人叫它"提示词"。</p>
+
+                <div class="example-box">
+                    <p>"帮我写一首关于春天的诗"——这是一个 Prompt。</p>
+                    <p>"用 Python 写一个快速排序算法，要求时间复杂度 O(n log n)"——这也是一个 Prompt。</p>
+                    <p>"你是一个资深的健身教练，请根据我的身高体重制定一份增肌计划"——这还是一个 Prompt。</p>
+                </div>
+
+                <h3 class="subsection-title">2.2 好坏对比</h3>
+                <p>Prompt 写得好不好，直接决定大模型给你什么质量的回答。</p>
+
+                <div class="comparison">
+                    <div class="comparison-item bad">
+                        <h4>差的 Prompt</h4>
+                        <blockquote>写篇文章</blockquote>
+                        <p>大模型不知道你要写什么主题、什么风格、多长、给谁看，只能给你一篇万能废话。</p>
+                    </div>
+                    <div class="comparison-item good">
+                        <h4>好的 Prompt</h4>
+                        <blockquote>你是一个科技自媒体编辑，擅长用大白话讲技术。请写一篇 1500 字左右的文章，主题是"为什么 2026 年 AI Agent 会爆发"，目标读者是不懂技术的普通用户。要求：用具体案例说明，不要堆术语，结尾给出 3 个普通人可以用 AI Agent 做的事。</blockquote>
+                        <p>这个 Prompt 明确了角色、主题、字数、风格、读者和结构要求，大模型就能给你一篇质量高得多的文章。</p>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">2.3 常用技巧</h3>
+                <p>Prompt Engineering（提示词工程）就是研究"怎么写出好 Prompt"的学问。它有几个常用技巧：</p>
+
+                <ul class="bullet-list">
+                    <li><strong>角色设定</strong>：告诉模型"你是一个 XX 专家"</li>
+                    <li><strong>给出示例</strong>：给它一两个参考样本，让它照着写</li>
+                    <li><strong>分步指引</strong>：把复杂任务拆成步骤，一步步引导</li>
+                    <li><strong>约束条件</strong>：明确字数、格式、风格、禁止事项</li>
+                </ul>
+
+                <div class="highlight-box tip">
+                    <p><strong>简单记：</strong>Prompt 就是你跟大模型的沟通语言，说得好，它就干得好。这是所有人都能学会的最基础的 AI 技能。</p>
+                </div>
+            </section>
+
+            <!-- 3. Token -->
+            <section id="token" class="section">
+                <h2 class="section-title">3. Token</h2>
+
+                <h3 class="subsection-title">3.1 定义</h3>
+                <p>Token 是大模型处理文字的<strong>最小单位</strong>。它不是字，也不是词，而是介于两者之间的一种切分。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>语言</th>
+                            <th>1 个 Token ≈</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>中文</td>
+                            <td>0.5-1 个汉字</td>
+                        </tr>
+                        <tr>
+                            <td>英文</td>
+                            <td>0.75 个单词（常见词 1 个 Token，长词可能拆成 2-3 个）</td>
+                        </tr>
+                        <tr>
+                            <td>代码</td>
+                            <td>差不多 4 个字符</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">3.2 为什么要关心 Token</h3>
+
+                <p><strong>第一，大模型按 Token 收费。</strong></p>
+                <p>为什么不直接按"字数"或"次数"收费？因为大模型内部不是按"字"来处理文本的，它是按 Token 来理解和生成。同一个意思，中文和英文消耗的 Token 数量不同，所以用 Token 作为计费单位是最准确的——用了多少算力，就收多少钱。</p>
+
+                <div class="highlight-box info">
+                    <p><strong>计费原理：</strong>输入可以并行计算，输出只能串行计算。输入像"看书"（一目十行，并行处理），输出像"写书"（一个字一个字往外蹦，串行生成）。所以<strong>输出比输入贵好几倍</strong>。</p>
+                </div>
+
+                <p><strong>第二，每个模型有上下文窗口上限。</strong></p>
+                <p>上下文窗口（Context Window）就是模型能一次性"看到"的最大 Token 数。你可以把它理解为"短时记忆容量"。</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>模型</th>
+                            <th>上下文窗口</th>
+                            <th>大约能容纳</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GPT-4o</td>
+                            <td>128K Token</td>
+                            <td>~6 万字中文</td>
+                        </tr>
+                        <tr>
+                            <td>Claude 3.5 Sonnet</td>
+                            <td>200K Token</td>
+                            <td>~10 万字中文</td>
+                        </tr>
+                        <tr>
+                            <td>Gemini 1.5 Pro</td>
+                            <td>1M Token</td>
+                            <td>~50 万字中文</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>如果你的对话内容超过这个上限，模型就会"忘记"最早聊的内容。这就是为什么有时候聊着聊着，AI 就忘了前面说过的话。</p>
+            </section>
+
+            <!-- 4. Agent -->
+            <section id="agent" class="section">
+                <h2 class="section-title">4. Agent</h2>
+
+                <h3 class="subsection-title">4.1 定义</h3>
+                <p>Agent（智能体）解决的是"大模型只能动嘴，不能动手"的问题。</p>
+
+                <div class="formula-box">
+                    <p><strong>Agent = 大模型 + 行动力</strong></p>
+                </div>
+
+                <p>如果说大模型是一个只会坐在办公室里出主意的顾问，那 Agent 就是这个顾问配了一台电脑、一个手机、一辆车——它可以上网搜索、可以操作软件、可以调用 API、可以执行代码、可以读写文件。</p>
+
+                <h3 class="subsection-title">4.2 本质区别</h3>
+                <p>Agent 和普通 AI 聊天的本质区别是<strong>自主决策</strong>：</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>对比维度</th>
+                            <th>普通聊天</th>
+                            <th>Agent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>交互方式</td>
+                            <td>你问一句，它答一句</td>
+                            <td>你给个目标，它自己规划步骤</td>
+                        </tr>
+                        <tr>
+                            <td>能否使用工具</td>
+                            <td>❌ 只能生成文字</td>
+                            <td>✅ 可以搜索、执行代码、调用 API</td>
+                        </tr>
+                        <tr>
+                            <td>多步任务</td>
+                            <td>需要你一步步指挥</td>
+                            <td>自己拆解任务、逐步执行</td>
+                        </tr>
+                        <tr>
+                            <td>出错处理</td>
+                            <td>等你纠正</td>
+                            <td>自己发现错误、尝试换方案</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">4.3 实际案例</h3>
+                <p>同样是"帮我调研 OpenAI 和 Anthropic 的最新模型定价"：</p>
+
+                <div class="comparison">
+                    <div class="comparison-item">
+                        <h4>普通聊天模式</h4>
+                        <p>你得一步步来——先问 OpenAI 定价，再问 Anthropic 定价，最后让它做对比表。每一步都要你发指令。而且 AI 只能靠"记忆"回答，数据可能已经过时了。</p>
+                    </div>
+                    <div class="comparison-item highlight">
+                        <h4>Agent 模式</h4>
+                        <p>你只说一句话"帮我调研两个模型的最新定价"，Agent 自己去搜索官网、提取数据、整理对比表、发现矛盾还会反复确认。五六步全自主完成。</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box tip">
+                    <p><strong>这就是 Agent 的价值：</strong>你说"做什么"，它自己决定"怎么做"。</p>
+                </div>
+            </section>
+
+            <!-- 5. MCP -->
+            <section id="mcp" class="section">
+                <h2 class="section-title">5. MCP</h2>
+
+                <h3 class="subsection-title">5.1 定义</h3>
+                <p>Agent 能干活了，但它需要工具。搜索需要搜索引擎，发邮件需要邮件 API，操作文件需要文件系统，查天气需要天气 API。</p>
+
+                <p>问题来了：每个工具的接入方式都不一样。A 工具用 REST API，B 工具用 GraphQL，C 工具用 SDK……Agent 想用新工具就得专门写对接代码，太麻烦了。</p>
+
+                <div class="formula-box">
+                    <p><strong>MCP（Model Context Protocol，模型上下文协议）</strong>就是来解决这个问题的。你可以把它理解为<strong>AI 世界的 USB 接口</strong>。</p>
+                </div>
+
+                <h3 class="subsection-title">5.2 USB 接口类比</h3>
+                <p>还记得 USB 出现之前的混乱吗？键盘是 PS/2 圆口、打印机是并口、鼠标是串口、U 盘是……没有统一接口。每个设备都有自己的专属接口，换个设备就得换个转接头。</p>
+
+                <p>USB 统一了这些接口——一个口插什么都行：键盘、鼠标、U 盘、打印机、摄像头，统统一个标准。</p>
+
+                <p>MCP 做的是一样的事。它定义了一套标准协议，让任何工具只要按这个协议封装好（称为 MCP Server），Agent 就能直接用——不需要为每个工具单独写代码。</p>
+
+                <h3 class="subsection-title">5.3 现有 MCP Server</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>MCP Server</th>
+                            <th>功能</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>filesystem</td>
+                            <td>读写本地文件</td>
+                        </tr>
+                        <tr>
+                            <td>brave-search</td>
+                            <td>网络搜索</td>
+                        </tr>
+                        <tr>
+                            <td>github</td>
+                            <td>操作 GitHub 仓库</td>
+                        </tr>
+                        <tr>
+                            <td>postgres</td>
+                            <td>查询数据库</td>
+                        </tr>
+                        <tr>
+                            <td>google-maps</td>
+                            <td>地图和导航</td>
+                        </tr>
+                        <tr>
+                            <td>slack</td>
+                            <td>发送 Slack 消息</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box info">
+                    <p>MCP 由 Anthropic（Claude 的公司）在 2024 年底提出并开源，目前已经被广泛采纳。越来越多的工具和平台在适配 MCP，它正在成为 AI Agent 连接外部工具的事实标准。</p>
+                </div>
+            </section>
+
+            <!-- 6. Skill -->
+            <section id="skill" class="section">
+                <h2 class="section-title">6. Skill</h2>
+
+                <h3 class="subsection-title">6.1 定义</h3>
+                <p>MCP 给了 Agent 标准化的工具接口，但光有工具还不够。给你一把锤子和一堆钉子，你不一定能做出一个书架——你还需要一份详细的操作指南。</p>
+
+                <p><strong>Skill（技能）就是这份操作指南，它是比 MCP 更高一层的封装。</strong></p>
+
+                <h3 class="subsection-title">6.2 Skill 的组成</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>组成部分</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>触发条件</td>
+                            <td>什么情况下该用这个技能（比如"用户要求写文章"）</td>
+                        </tr>
+                        <tr>
+                            <td>执行流程</td>
+                            <td>具体分几步、每步做什么</td>
+                        </tr>
+                        <tr>
+                            <td>使用工具</td>
+                            <td>哪些 MCP 工具会被用到</td>
+                        </tr>
+                        <tr>
+                            <td>输出格式</td>
+                            <td>最终结果应该长什么样</td>
+                        </tr>
+                        <tr>
+                            <td>注意事项</td>
+                            <td>哪些坑要避免</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">6.3 类比理解</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>概念</th>
+                            <th>类比</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>大模型</td>
+                            <td>一个聪明但什么工具都没有的人</td>
+                        </tr>
+                        <tr>
+                            <td>MCP</td>
+                            <td>给这个人发了一套标准化的工具（锤子、锯子、尺子）</td>
+                        </tr>
+                        <tr>
+                            <td>Skill</td>
+                            <td>一份"如何从零搭建一个书架"的完整教程</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box tip">
+                    <p><strong>层级关系总结：</strong>大模型提供智力 → Agent 提供行动力 → MCP 提供标准化的工具接口 → Skill 提供打包好的完整技能。层层叠加，缺一不可。</p>
+                </div>
+            </section>
+
+            <!-- 7. Claude Code -->
+            <section id="claude-code" class="section">
+                <h2 class="section-title">7. Claude Code</h2>
+
+                <h3 class="subsection-title">7.1 定义</h3>
+                <p>Claude Code 是 Anthropic 推出的一款 AI 工具。它最早确实是一个专注于编程的 Agent——帮程序员写代码、修 Bug、跑测试。但随着发展，它已经<strong>远远不止是编程工具了</strong>，正在变成一个面向所有人的通用 AI 操作系统。</p>
+
+                <h3 class="subsection-title">7.2 发展历程</h3>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker">1</div>
+                        <div class="timeline-content">
+                            <h4>第一代：编程 Agent</h4>
+                            <p>Claude Code 最初的设计目标很明确——做一个比 Copilot 更强的编程助手。它能理解整个项目、自主修改代码、运行测试、提交 Git。你可以把它理解为一个驻扎在你电脑里的程序员同事。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">2</div>
+                        <div class="timeline-content">
+                            <h4>第二代：通用 Agent</h4>
+                            <p>很快大家发现，Claude Code 的能力边界远不止编程。它能操作文件系统、搜索网页、读写文档、管理项目——本质上它是一个<strong>能操作你电脑的通用 Agent</strong>。你不需要会写代码，也能用它来整理文件、分析数据、自动化日常任务。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker">3</div>
+                        <div class="timeline-content">
+                            <h4>第三代：多 Agent 协作平台</h4>
+                            <p>现在 Claude Code 已经支持三种工作模式：单 Agent、多 Agent、Agent Teams。这意味着它不只是"一个能干的员工"了，它更像是一个<strong>能组建和管理整个团队的项目管理系统</strong>。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">7.3 工作模式</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>模式</th>
+                            <th>说明</th>
+                            <th>适合场景</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>单 Agent</td>
+                            <td>一个 Agent 独立完成任务</td>
+                            <td>简单任务，一个人就能搞定</td>
+                        </tr>
+                        <tr>
+                            <td>多 Agent</td>
+                            <td>多个 Agent 并行处理子任务</td>
+                            <td>复杂任务需要分工</td>
+                        </tr>
+                        <tr>
+                            <td>Agent Teams</td>
+                            <td>多个 Agent 组成团队协作</td>
+                            <td>大型项目，需要紧密配合</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">7.4 普通人使用场景</h3>
+                <p>不需要会编程。举几个实际场景：</p>
+
+                <div class="example-box">
+                    <p><strong>文件整理：</strong>帮我把 ~/Downloads 里所有的 PDF 文件按日期重命名，并移动到 ~/Documents/归档/ 对应年月文件夹下。</p>
+                    <p><strong>数据分析：</strong>分析这个 CSV 文件，告诉我哪个月销售额最高，生成一张趋势图。</p>
+                    <p><strong>格式转换：</strong>帮我把这个 Markdown 文件转成 HTML，套上这个 CSS 模板。</p>
+                </div>
+            </section>
+
+            <!-- 8. OpenClaw -->
+            <section id="openclaw" class="section">
+                <h2 class="section-title">8. OpenClaw</h2>
+
+                <h3 class="subsection-title">8.1 定义</h3>
+                <p>如果说 Agent 是一个个能干的员工，Skill 是他们的技能培训，MCP 是他们使用的标准工具，那 <strong>OpenClaw 就是这个公司的操作系统——管人、管工具、管流程、管一切。</strong></p>
+
+                <h3 class="subsection-title">8.2 核心功能</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>功能</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>管理 Agent 的生命周期</td>
+                            <td>同时运行多个 Agent，一个搜集信息，一个写文章，一个做图，一个发布。OpenClaw 负责启动、监控、协调</td>
+                        </tr>
+                        <tr>
+                            <td>统一管理 Skill 库</td>
+                            <td>各种能力模块都以 Skill 的形式存在，Agent 需要什么能力就调用什么 Skill</td>
+                        </tr>
+                        <tr>
+                            <td>连接所有消息渠道</td>
+                            <td>微信公众号、Discord、飞书、Telegram、Slack……统一对接所有渠道</td>
+                        </tr>
+                        <tr>
+                            <td>记忆系统</td>
+                            <td>给 Agent 配了"长期记忆"——Agent 知道你之前聊过什么、你的偏好是什么</td>
+                        </tr>
+                        <tr>
+                            <td>定时任务（Cron）</td>
+                            <td>像闹钟一样定时触发任务，完全不需要人工干预</td>
+                        </tr>
+                        <tr>
+                            <td>安全管控</td>
+                            <td>危险操作需要审批、文件操作有沙箱保护、外部发送需要确认</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">8.3 类比总结</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>概念</th>
+                            <th>公司类比</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>大模型</td>
+                            <td>员工的大脑</td>
+                        </tr>
+                        <tr>
+                            <td>Agent</td>
+                            <td>会干活的员工</td>
+                        </tr>
+                        <tr>
+                            <td>MCP</td>
+                            <td>标准化的办公工具</td>
+                        </tr>
+                        <tr>
+                            <td>Skill</td>
+                            <td>员工的技能培训手册</td>
+                        </tr>
+                        <tr>
+                            <td>OpenClaw</td>
+                            <td>公司的管理系统（OA + HR + 项目管理）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- 9. Claude基本命令 -->
+            <section id="claude-commands" class="section">
+                <h2 class="section-title">9. Claude基本命令</h2>
+
+                <h3 class="subsection-title">9.1 基础命令</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>命令</th>
+                            <th>功能</th>
+                            <th>使用场景</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/help</code></td>
+                            <td>显示所有可用命令</td>
+                            <td>新手入门，查看功能列表</td>
+                        </tr>
+                        <tr>
+                            <td><code>/clear</code></td>
+                            <td>清空当前对话</td>
+                            <td>开始新话题，释放上下文空间</td>
+                        </tr>
+                        <tr>
+                            <td><code>/cost</code></td>
+                            <td>查看本次会话的 Token 消耗和费用</td>
+                            <td>监控使用情况，控制成本</td>
+                        </tr>
+                        <tr>
+                            <td><code>/compact</code></td>
+                            <td>压缩对话历史，保留关键信息</td>
+                            <td>上下文窗口不足时使用</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">9.2 高级命令</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>命令</th>
+                            <th>功能</th>
+                            <th>使用场景</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/pr</code></td>
+                            <td>创建 Pull Request</td>
+                            <td>代码完成后提交到 GitHub</td>
+                        </tr>
+                        <tr>
+                            <td><code>/commit</code></td>
+                            <td>自动提交 Git 更改</td>
+                            <td>快速提交代码修改</td>
+                        </tr>
+                        <tr>
+                            <td><code>/review</code></td>
+                            <td>审查代码</td>
+                            <td>让 Claude 检查代码质量</td>
+                        </tr>
+                        <tr>
+                            <td><code>/test</code></td>
+                            <td>运行测试</td>
+                            <td>执行项目测试套件</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="subsection-title">9.3 配置命令</h3>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>命令</th>
+                            <th>功能</th>
+                            <th>使用场景</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/config</code></td>
+                            <td>查看和修改配置</td>
+                            <td>调整 Claude Code 的设置</td>
+                        </tr>
+                        <tr>
+                            <td><code>/memory</code></td>
+                            <td>管理长期记忆</td>
+                            <td>添加、查看、删除记忆</td>
+                        </tr>
+                        <tr>
+                            <td><code>/settings</code></td>
+                            <td>打开设置界面</td>
+                            <td>详细配置各项参数</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="highlight-box tip">
+                    <p><strong>使用技巧：</strong>所有命令都支持 Tab 自动补全。输入 <code>/</code> 后按 Tab 可以快速浏览所有可用命令。</p>
+                </div>
+            </section>
+
+            <!-- 10. 专业Skill推荐 -->
+            <section id="pro-skills" class="section">
+                <h2 class="section-title">10. 专业Skill推荐</h2>
+
+                <p class="section-intro">以下 Skill 经过实际验证，能够显著提升开发效率和代码质量。</p>
+
+                <h3 class="subsection-title">10.1 核心效率类</h3>
+
+                <div class="skill-grid">
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">Superpowers</h4>
+                            <span class="skill-tag">官方推荐</span>
+                        </div>
+                        <p class="skill-desc">打包了 20 多个可组合的 Skill，覆盖软件开发的完整流程。包括 brainstorming（需求探索）、TDD（测试驱动开发）、代码审查、Git 提交等。最常用的是 brainstorming 和 TDD 两个。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install superpowers</code>
+                        </div>
+                        <a href="https://github.com/obra/superpowers" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">Planning with Files</h4>
+                            <span class="skill-tag">长任务必备</span>
+                        </div>
+                        <p class="skill-desc">把规划、进度和知识都写进 Markdown 文件。Claude 开始干活前先创建计划文件，每完成一步就更新进度。解决 Claude Code 自带的 Plan Mode 上下文压缩后丢失的问题。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install planning-with-files</code>
+                        </div>
+                        <a href="https://github.com/OthmanAdi/planning-with-files" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">10.2 代码质量类</h3>
+
+                <div class="skill-grid">
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">Code Review</h4>
+                            <span class="skill-tag">官方出品</span>
+                        </div>
+                        <p class="skill-desc">启动多个 Agent 并行审查同一个 PR。有的看逻辑正确性，有的看安全漏洞，有的看代码风格。每个 Agent 给出的问题都带置信度分数，最后按分数过滤，只保留高置信度的反馈。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install code-review</code>
+                        </div>
+                        <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">Code Simplifier</h4>
+                            <span class="skill-tag">官方出品</span>
+                        </div>
+                        <p class="skill-desc">聚焦最近修改过的代码，检查重复逻辑、多余的中间变量、可以合并的条件分支。不改功能，只做简化。上次写的数据处理逻辑，跑完它给合并成了一个通用函数，代码量少了三分之一。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install code-simplifier</code>
+                        </div>
+                        <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">10.3 前端开发类</h3>
+
+                <div class="skill-grid">
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">UI UX Pro Max</h4>
+                            <span class="skill-tag">设计神器</span>
+                        </div>
+                        <p class="skill-desc">内置了 67 种 UI 风格和 161 套行业配色方案，根据你的项目类型自动推荐设计系统，从配色到排版到交互模式，一步到位。出来的效果比 Claude 默认的"AI 审美"好太多。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill</code>
+                        </div>
+                        <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">Webapp Testing</h4>
+                            <span class="skill-tag">测试自动化</span>
+                        </div>
+                        <p class="skill-desc">前端写完了，测试怎么办？手动点来点去太慢，写 Playwright 脚本又太繁琐。这个 Skill 把过程自动化：你告诉 Claude 要测什么场景，它自己用 Playwright 写脚本、启动浏览器、跑测试、截屏，有问题还会自己调试。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install example-skills@anthropic-agent-skills</code>
+                        </div>
+                        <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">10.4 开发工具类</h3>
+
+                <div class="skill-grid">
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">MCP Builder</h4>
+                            <span class="skill-tag">协议开发</span>
+                        </div>
+                        <p class="skill-desc">把构建 MCP Server 的过程拆成了四个阶段，引导 Claude 一步步完成：理解 API、设计工具接口、实现、测试。用了它之后 Claude 会主动考虑 rate limiting 和 token 过期处理等边界情况。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install example-skills@anthropic-agent-skills</code>
+                        </div>
+                        <a href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">PPTX</h4>
+                            <span class="skill-tag">文档生成</span>
+                        </div>
+                        <p class="skill-desc">让 Claude 直接生成 .pptx 文件，支持母版、图表、动画。生成的 PPT 不可能直接拿去做重要汇报，内容、排版和配色都还需要适当调整。但用它生成初稿已经完全够用了，可以大大节省 PPT 创作时间。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install document-skills@anthropic-agent-skills</code>
+                        </div>
+                        <a href="https://github.com/anthropics/skills/tree/main/skills/pptx" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">Skill Creator</h4>
+                            <span class="skill-tag">Meta Skill</span>
+                        </div>
+                        <p class="skill-desc">用来帮你创建新的 Skill 的技能。核心变化是加了 eval 测试框架。你可以给 Skill 写测试用例，验证它到底有没有在起作用，还能做 A/B 对比，有 Skill 和没 Skill 的效果差多少，看数据说话而不是凭感觉。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install skill-creator</code>
+                        </div>
+                        <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">10.5 工作流类</h3>
+
+                <div class="skill-grid">
+                    <div class="skill-card pro">
+                        <div class="skill-header">
+                            <h4 class="skill-name">Ralph Loop</h4>
+                            <span class="skill-tag">任务完成度</span>
+                        </div>
+                        <p class="skill-desc">通过 Stop Hook 拦截 Claude 的退出，把同一个任务重新喂给它。Claude 试图退出，Hook 拦截，检查完成条件，没满足就塞回去。循环往复，直到真正做完。简单粗暴，但真的管用。</p>
+                        <div class="skill-install">
+                            <code>claude plugin install ralph-loop</code>
+                        </div>
+                        <a href="https://awesomeclaude.ai/ralph-wiggum" class="skill-link" target="_blank">详细文档 →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. 娱乐Skill推荐 -->
+            <section id="fun-skills" class="section">
+                <h2 class="section-title">11. 娱乐Skill推荐</h2>
+
+                <p class="section-intro">以下 Skill 以娱乐性为主，但也蕴含着对 AI 交互的有趣探索。</p>
+
+                <div class="skill-grid fun">
+                    <div class="skill-card fun">
+                        <div class="skill-header">
+                            <h4 class="skill-name">大厂 PUA 话术</h4>
+                            <span class="skill-tag fun">趣味</span>
+                        </div>
+                        <p class="skill-desc">核心思路就一个字：PUA。把互联网大厂那套绩效考核体系原封不动搬到 AI 编程助手身上。给 AI 设定 3.25 考核目标，写不好代码就发毕业警告，再不努力就优化淘汰。社区反馈说 AI 确实变得更勤快了，代码质量也上去了。</p>
+                        <div class="skill-quote">
+                            "不管你怎么看这件事，一个程序员把自己在职场受的苦原封不动转嫁到 AI 身上，这个行为本身就已经够搞笑了。"
+                        </div>
+                        <div class="skill-install">
+                            <code>claude plugin install pua</code>
+                        </div>
+                        <a href="https://github.com/tanweai/pua" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card fun">
+                        <div class="skill-header">
+                            <h4 class="skill-name">96 种 AI 心理操纵术</h4>
+                            <span class="skill-tag fun">学术研究</span>
+                        </div>
+                        <p class="skill-desc">用写论文的严谨程度，系统性地把所有能用来操控 AI 行为的 Prompt 技术做了分类。4 个层级，16 个类别，96 项子技术。从彩虹屁轰炸到画饼充饥，从情感勒索到死亡威胁。每一项都配有理论解释和使用场景说明，写得像正经的心理学教材一样。</p>
+                        <div class="skill-quote">
+                            "表面上是教你怎么操控 AI，实际上是在用一种戏谑的方式解构整个 PUA 文化。"
+                        </div>
+                        <div class="skill-install">
+                            <code>claude plugin install puaclaw</code>
+                        </div>
+                        <a href="https://github.com/puaclaw/PUAClaw" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card fun">
+                        <div class="skill-header">
+                            <h4 class="skill-name">用道德经驱动 AI</h4>
+                            <span class="skill-tag fun">哲学引导</span>
+                        </div>
+                        <p class="skill-desc">用道德经的哲学体系重新构建了 AI 的行为引导框架。三大信念：穷尽一切是因为问题值得全力以赴，先做后问是因为善意，主动出击是因为追求完整。五道哲学：水之道、种子之道、炉火之道、明镜之道、不争之道。对照实验显示，用 noPua 的 AI 发现的隐藏问题比基线多了 104%。</p>
+                        <div class="skill-quote">
+                            "善待你的 AI，它会更愿意为你卖命。这个道理好像在职场里也适用。"
+                        </div>
+                        <div class="skill-install">
+                            <code>claude plugin install nopua</code>
+                        </div>
+                        <a href="https://github.com/wuji-labs/nopua" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+
+                    <div class="skill-card fun">
+                        <div class="skill-header">
+                            <h4 class="skill-name">赛博皇帝</h4>
+                            <span class="skill-tag fun">多 Agent 协作</span>
+                        </div>
+                        <p class="skill-desc">用中国古代三省六部制设计的 AI 多 Agent 协作系统。搭建了一整套唐朝官僚体系：12 个 AI Agent 分别扮演太子、中书省、门下省、尚书省和六部官员。你是皇上。发消息叫下旨，任务叫圣旨，归档叫奏折。最有意思的是门下省可以驳回你的旨意。</p>
+                        <div class="skill-quote">
+                            "程序员管理不了团队，就管理 AI；管理不了公司，就当赛博皇帝。逻辑是通的。"
+                        </div>
+                        <div class="skill-install">
+                            <code>claude plugin install edict</code>
+                        </div>
+                        <a href="https://github.com/cft0808/edict" class="skill-link" target="_blank">GitHub →</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 附录：安装教程 -->
+            <section id="appendix" class="section">
+                <h2 class="section-title">附录：安装教程</h2>
+
+                <p class="section-intro">本附录提供 Claude Code 的安装指南和相关资源链接。</p>
+
+                <h3 class="subsection-title">安装指南</h3>
+
+                <p>详细的 Claude Code 安装教程可参考以下资源：</p>
+
+                <div class="highlight-box info">
+                    <p><strong>推荐教程：</strong></p>
+                    <p style="margin-top: 8px;">
+                        <a href="https://www.runoob.com/claude-code/claude-code-install.html" target="_blank" style="font-size: 1.1rem; font-weight: 500;">
+                            Claude Code 安装教程 - 菜鸟教程
+                        </a>
+                    </p>
+                    <p style="margin-top: 8px; font-size: 0.9rem; color: var(--text-muted);">
+                        该教程涵盖了 Claude Code 的安装步骤、环境配置以及基本使用方法，适合初学者入门。
+                    </p>
+                </div>
+
+                <h3 class="subsection-title">安装要求</h3>
+
+                <ul class="bullet-list">
+                    <li><strong>操作系统：</strong>macOS、Windows 或 Linux</li>
+                    <li><strong>Node.js：</strong>版本 18 或更高</li>
+                    <li><strong>Git：</strong>用于代码版本控制</li>
+                    <li><strong>Anthropic API Key：</strong>用于访问 Claude 模型</li>
+                </ul>
+
+                <h3 class="subsection-title">快速开始</h3>
+
+                <div class="example-box">
+                    <p><strong>1. 安装 Claude Code CLI</strong></p>
+                    <div class="skill-install" style="margin: 12px 0;">
+                        <code>npm install -g @anthropic-ai/claude-code</code>
+                    </div>
+
+                    <p><strong>2. 验证安装</strong></p>
+                    <div class="skill-install" style="margin: 12px 0;">
+                        <code>claude --version</code>
+                    </div>
+
+                    <p><strong>3. 启动 Claude Code</strong></p>
+                    <div class="skill-install" style="margin: 12px 0;">
+                        <code>claude</code>
+                    </div>
+                </div>
+
+                <div class="highlight-box tip">
+                    <p><strong>提示：</strong>首次启动时需要配置 Anthropic API Key。你可以在 <a href="https://console.anthropic.com/" target="_blank">Anthropic Console</a> 获取 API Key。</p>
+                </div>
+            </section>
+
+            <!-- 结语 -->
+            <section class="conclusion">
+                <h2 class="section-title">结语</h2>
+                <p>AI 技术正在快速发展，本文档介绍的概念和工具也会不断更新。建议读者保持学习的心态，关注技术社区的动态，并根据实际需求选择合适的工具和方法。</p>
+                <p>记住，工具只是手段，解决问题的能力和思维方式才是核心。</p>
+            </section>
+
+            <!-- 页脚 -->
+            <footer class="page-footer">
+                <div class="footer-content">
+                    <p>© 2026 AI知识科普</p>
+                    <p>本文档基于公开资料整理，仅供学习参考</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
